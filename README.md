@@ -73,6 +73,7 @@ theme: cream                               # domyślna szata, dopóki ktoś nie 
 | `room` | nie | nagłówek, domyślnie `Salon` |
 | `theme` | nie | `cream`, `neon`, `arctic`, `chrome`, `steam`, `wood`, `synth`, `graphite`, `holo`, `car`, `forest`, `ocean`, `space`, `scifi`, `robot` |
 | `apps` | nie | własna lista apek (zastępuje domyślną) |
+| `debug` | nie | `true` – logi diagnostyczne włączania TV (konsola + Dziennik HA), domyślnie `false` |
 
 ### Własne apki
 
@@ -116,6 +117,15 @@ Ikona zębatki na pilocie otwiera listę szat:
 - **Konto** – zapisuje szatę na użytkowniku HA, więc jest taka sama na każdym urządzeniu.
 - **To urządzenie** – nadpisuje szatę tylko na tym telefonie lub tablecie.
 - **Wyczyść dla tego urządzenia** – wraca do szaty z konta.
+
+## Diagnostyka
+
+Gdy TV raz się włącza, a raz nie, dopisz do konfiguracji karty `debug: true` i kilka razy spróbuj włączyć TV (Włącz wszystko, Power na zakładce Telewizor albo apka).
+
+- **Konsola przeglądarki** (komputer: F12 → Console, filtr `Piloty`) – każdy krok z czasem: stan `tv_remote` i `tv_player` przed kliknięciem, każde wywołanie usługi z wynikiem OK/BŁĄD i czasem w ms, stan TV co 0,5 s w czasie budzenia i wynik („wstał po … ms” albo „nie wstał po 2 próbach”).
+- **Dziennik HA** (Dziennik / Logbook, wpisy „Piloty” przy encji telewizora) – najważniejsze zdarzenia, także z telefonu: start akcji, błąd usługi, wynik budzenia.
+
+Do zgłoszenia wklej linie `Piloty` z konsoli (albo wpisy z Dziennika) z udanej i nieudanej próby oraz wersję karty. Po diagnostyce usuń `debug: true` – bez tej opcji karta niczego nie loguje.
 
 ## Licencja
 
